@@ -56,4 +56,4 @@ IFEval difference is within noise. I trained with one seed only, and the reward 
 
 ## Acknowledgment
 
-- Rules read and accepted by: 
+- Rules read and accepted by: @ankur110, 2026-12-14
