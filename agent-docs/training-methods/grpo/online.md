@@ -29,10 +29,12 @@ Each `rewards:` [term](rewards/README.md) becomes one TRL reward function named 
 
 | `source` | Scores `1.0` when | Options |
 |---|---|---|
-| `accuracy` | the last `\boxed{...}` equals `answer` | none |
+| `accuracy` | the last `\boxed{...}` equals `answer` (`match: exact`), or states its number (`match: numeric`) | `match`; under `numeric`, `rtol` and `percent_forms` |
 | `format` | the completion matches `pattern` | `pattern`, default `<think>.*?</think>\s*<answer>.*?</answer>` under `re.DOTALL` |
 
 Accuracy is strict: the answer keeps only its text after a GSM8K `####`, both sides drop `,` and `$`, braces match by depth, and an empty extraction never scores. The environments' grader is looser ([QA benchmarks](../async-grpo/environments/tasks/qa-benchmarks.md#reward)).
+
+`match: numeric` grades by value instead, for golds a model may write another way (`0.1446` for `0.14464`): `numeric_match` compares the boxed number with the answer's within `rtol`, after both drop thousands commas, and an answer that states no single number (`yes`) compares as text, case-blind. `percent_forms: true` also accepts a plain-number answer times or divided by 100, for data such as FinQA that writes a percent as `0.14464` in one row and `68.9` in another. Defaults: [`rewards`](../../reference/configuration-reference.md#onlinegrposcriptarguments).
 
 A judge reads the `answer` column as its reference. A veto judge (one listing `checks`) is refused at config time; list `requirements` instead.
 

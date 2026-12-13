@@ -6,6 +6,7 @@ import time
 
 import pytest
 
+from halo.rewards.graders.verifiable import RLVR_GRADERS, AccuracyTerm
 from halo.rewards.graders.verifiable import accuracy_reward as _accuracy_reward
 
 
@@ -117,6 +118,49 @@ def test_fewer_answers_than_completions_raises(accuracy_reward):
     against the wrong rows."""
     with pytest.raises(ValueError):
         accuracy_reward([r"\boxed{1}", r"\boxed{2}"], ["1"])
+
+
+def _accuracy_grader(**term_fields):
+    term = AccuracyTerm(**term_fields)
+    return RLVR_GRADERS[AccuracyTerm](term)
+
+
+def test_numeric_match_grades_by_value_within_rtol():
+    """FinQA stores golds like ``0.14464``; a policy rounding to ``0.1446`` is right, and only the value decides."""
+    grader = _accuracy_grader(match="numeric")
+    completions = [r"\boxed{0.1446}", r"\boxed{0.15}", r"\boxed{1,234.5}", r"\boxed{-25584}"]
+    assert grader(completions, ["0.14464", "0.14464", "1234.5", "25584"]) == [1.0, 0.0, 1.0, 0.0]
+
+
+def test_percent_forms_accept_a_percent_written_either_way():
+    """Half of a model's right FinQA answers write ``14.46`` for the gold ``0.14464`` (or ``0.689`` for ``68.9``);
+    without the option they stay wrong."""
+    completions = [r"\boxed{14.46}", r"\boxed{0.689}"]
+    golds = ["0.14464", "68.9"]
+    assert _accuracy_grader(match="numeric", percent_forms=True)(completions, golds) == [1.0, 1.0]
+    assert _accuracy_grader(match="numeric")(completions, golds) == [0.0, 0.0]
+
+
+def test_numeric_match_compares_a_non_numeric_answer_as_text():
+    grader = _accuracy_grader(match="numeric")
+    assert grader([r"\boxed{Yes}", r"\boxed{no}", "no box at all"], ["yes", "yes", "yes"]) == [1.0, 0.0, 0.0]
+
+
+def test_exact_stays_the_default_grader():
+    """The default term must keep the strict grader every shipped recipe was tuned on."""
+    assert RLVR_GRADERS[AccuracyTerm](AccuracyTerm()) is _accuracy_reward
+    assert _accuracy_grader()([r"\boxed{.5}"], ["0.5"]) == [0.0]
+
+
+def test_numeric_options_are_refused_without_numeric_match():
+    with pytest.raises(ValueError, match="only under match: numeric"):
+        AccuracyTerm(percent_forms=True)
+    with pytest.raises(ValueError, match="only under match: numeric"):
+        AccuracyTerm(rtol=0.05)
+    with pytest.raises(ValueError, match="match must be one of"):
+        AccuracyTerm(match="fuzzy")
+    with pytest.raises(ValueError, match="percent_forms must be true or false"):
+        AccuracyTerm(match="numeric", percent_forms="no")
 
 
 if __name__ == "__main__":
