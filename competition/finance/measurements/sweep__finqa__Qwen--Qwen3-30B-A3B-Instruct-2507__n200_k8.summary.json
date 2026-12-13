@@ -1,0 +1,45 @@
+{
+  "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+  "task": "finqa",
+  "n_items": 200,
+  "k": 8,
+  "max_tokens": 4096,
+  "seed": 0,
+  "gpu": "NVIDIA H200, 143771 MiB",
+  "pass@1": 0.6956,
+  "pass@8": 0.775,
+  "signal_rate": 0.26,
+  "all_wrong": 0.225,
+  "all_right": 0.515,
+  "truncated": 0.0225,
+  "boxed_rate": 0.9531,
+  "halo_strict_accuracy": 0.0819,
+  "avg_completion_tokens": 397.6,
+  "total_completion_tokens": 636107,
+  "seconds_startup": 175.6,
+  "seconds_generation": 99.6,
+  "gen_tokens_per_second": 6384.7,
+  "examples": [
+    {
+      "id": "finqa1181",
+      "answer": "-25584.0",
+      "reward": 0.0,
+      "finish_reason": "stop",
+      "text_tail": " 25,584\n\nBut the question specifies: \"for all derivatives and marketable securities\" \u2014 which is exactly the entire AOCI account. Because AOCI consists of:\n- Derivative instruments (1)\n- Joint venture derivatives (2)\n- Marketable securities\n\nSo the total is inclusive.\n\nMoreover, the line \"total\" in the table is explicitly the sum of the three components.\n\nTherefore, the net three-year change in AOCI for all derivatives and marketable securities is:\n\nAOCI balance 2017: 18,604  \nAOCI balance 2014: -6,980\n\nChange = 18,604 - (-6,980) = 18,604 + 6,980 = 25,584\n\nFinal answer: **25584**\n\n\\boxed{25584}"
+    },
+    {
+      "id": "finqa555",
+      "answer": "0.72953",
+      "reward": 0.0,
+      "finish_reason": "stop",
+      "text_tail": "To calculate the change in percentage of consolidated net sales from 2006 to 2008 for the home and networks mobility segment:\n\nFrom the context:\n- In 2006, the segment's net sales represented **21%** of the company's consolidated net sales.\n- In 2008, the segment's net sales represented **33%** of the company's consolidated net sales.\n\nChange = 33% - 21% = **12 percentage points**.\n\nThe question asks for the change in percentage, which is **12**.\n\n\\boxed{12}"
+    },
+    {
+      "id": "finqa3208",
+      "answer": "0.65829",
+      "reward": 1.0,
+      "finish_reason": "stop",
+      "text_tail": "column and divide it by the total payments due.\n\nFrom the table:\n- Payments due in less than 1 year (total) = $122,963 (in thousands)\n- Total contractual obligations = $186,792 (in thousands)\n\nNow calculate the portion:\n\n$$\n\\frac{122,963}{186,792} \\approx 0.6586\n$$\n\nConvert to percentage: 0.6586 \u2248 65.86%\n\nBut the question asks for the **portion**, which is the decimal or fraction, not the percentage.\n\nSo, the portion of total liabilities due in less than 1 year is approximately **0.6586**.\n\nRounded to four decimal places (as typical in financial reporting), the answer is:\n\n$$\n\\boxed{0.6586}\n$$"
+    }
+  ]
+}

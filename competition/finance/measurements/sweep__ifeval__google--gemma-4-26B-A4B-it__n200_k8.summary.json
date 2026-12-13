@@ -1,0 +1,45 @@
+{
+  "model": "google/gemma-4-26B-A4B-it",
+  "task": "ifeval",
+  "n_items": 200,
+  "k": 8,
+  "max_tokens": 4096,
+  "seed": 0,
+  "gpu": "NVIDIA H200, 143771 MiB",
+  "pass@1": 0.9113,
+  "pass@8": 0.955,
+  "signal_rate": 0.105,
+  "all_wrong": 0.045,
+  "all_right": 0.85,
+  "truncated": 0.005,
+  "boxed_rate": null,
+  "instruction_acc": 0.9421,
+  "avg_completion_tokens": 346.4,
+  "total_completion_tokens": 554258,
+  "seconds_startup": 524.6,
+  "seconds_generation": 83.4,
+  "gen_tokens_per_second": 6646.0,
+  "examples": [
+    {
+      "id": "ifeval-3445",
+      "answer": "keywords:forbidden_words",
+      "reward": 1.0,
+      "finish_reason": "stop",
+      "text_tail": "I study how to write logic for machines. I build digital worlds through code. My field focuses on algorithms and software engineering. I teach hardware how to think using programming languages."
+    },
+    {
+      "id": "ifeval-1508",
+      "answer": "keywords:existence + punctuation:no_comma",
+      "reward": 1.0,
+      "finish_reason": "stop",
+      "text_tail": "King of deep forests\nGolden eyes hold a riddle\nSilent hunter waits"
+    },
+    {
+      "id": "ifeval-163",
+      "answer": "startend:quotation + keywords:letter_frequency",
+      "reward": 1.0,
+      "finish_reason": "stop",
+      "text_tail": "\"Here is your lovely five-day itinerary for Mesa, Arizona:\n\nDay 1: Arrive and explore the local downtown area. Enjoy a delicious meal at a culinary hotspot nearby.\nDay 2: Visit the Mesa Arts Center to see beautiful local art and enjoy a cultural stroll.\nDay 3: Head out to Salt River Tubing for a relaxing day floating on the calm, cool water.\nDay 4: Take a long walk along the trails at Usery Mountain Regional Park for lovely desert views.\nDay 5: Spend your last day relaxing at a local pool or shopping for unique gifts before your flight.\""
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "model": "unsloth/gpt-oss-20b-BF16",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "temperature": 1.0,
+  "max_tokens": 4096,
+  "limit": null,
+  "scores": {
+    "finqa_confirm": {
+      "mean": 0.7137,
+      "std": 0.0023,
+      "per_seed": [
+        0.7132,
+        0.7163,
+        0.7117
+      ],
+      "questions": 652,
+      "truncated": 0.0005
+    }
+  }
+}

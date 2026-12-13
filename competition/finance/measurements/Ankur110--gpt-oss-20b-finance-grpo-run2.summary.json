@@ -1,0 +1,46 @@
+{
+  "model": "Ankur110/gpt-oss-20b-finance-grpo-run2",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "temperature": 1.0,
+  "max_tokens": 4096,
+  "limit": null,
+  "scores": {
+    "finqa_test": {
+      "mean": 0.7632,
+      "std": 0.0041,
+      "per_seed": [
+        0.7585,
+        0.7646,
+        0.7663
+      ],
+      "questions": 1147,
+      "truncated": 0.0006
+    },
+    "tatqa_validation": {
+      "mean": 0.8952,
+      "std": 0.0079,
+      "per_seed": [
+        0.9023,
+        0.8867,
+        0.8966
+      ],
+      "questions": 706,
+      "truncated": 0.0
+    },
+    "finqa_confirm": {
+      "mean": 0.7541,
+      "std": 0.0039,
+      "per_seed": [
+        0.7577,
+        0.7546,
+        0.75
+      ],
+      "questions": 652,
+      "truncated": 0.0
+    }
+  }
+}

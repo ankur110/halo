@@ -1,0 +1,45 @@
+{
+  "model": "unsloth/gpt-oss-20b-BF16",
+  "task": "tatqa",
+  "n_items": 5553,
+  "k": 8,
+  "max_tokens": 4096,
+  "seed": 0,
+  "gpu": "NVIDIA H200, 143771 MiB",
+  "pass@1": 0.846,
+  "pass@8": 0.944,
+  "signal_rate": 0.2759,
+  "all_wrong": 0.056,
+  "all_right": 0.6681,
+  "truncated": 0.0003,
+  "boxed_rate": 0.9682,
+  "halo_strict_accuracy": 0.5887,
+  "avg_completion_tokens": 310.1,
+  "total_completion_tokens": 13773754,
+  "seconds_startup": 279.3,
+  "seconds_generation": 872.5,
+  "gen_tokens_per_second": 15786.2,
+  "examples": [
+    {
+      "id": "tatqa-0f4abcc008a2f3f09561a11cc60b9f3b",
+      "answer": "12987",
+      "reward": 1.0,
+      "finish_reason": "stop",
+      "text_tail": "analysisWe have two totals: for 2019: $82,940 in thousands. For 2018: $69,953. Change 2019 - 2018. 82,940 - 69,953 = 12,987. So answer 12,987. The question: \"What is the change in Total accrued expenses between fiscal years 2019 and 2018? Give the number in thousands, the unit used by the source; do not convert it.\" So it's 12,987 (thousands). Should we round? No need. Provide number 12987. Provide just result in boxed form.assistantfinal\\boxed{12987}"
+    },
+    {
+      "id": "tatqa-e7d5dd69dc5871581c583cbc4d9a85bf",
+      "answer": "7661",
+      "reward": 1.0,
+      "finish_reason": "stop",
+      "text_tail": "analysisWe need to calculate increase/decrease in Canadian broadband services from 2018 to 2019. The table shows Canadian broadband services numbers for 2019 and 2018:\n\n2019: 688,681 (in thousands)\n2018: 681,020\n\nDifference: 688,681 - 681,020 = 7,661 (thousands). That is the increase.\n\nSo answer: 7,661. Use \\boxed{7661}.assistantfinal\\boxed{7661}"
+    },
+    {
+      "id": "tatqa-cfb20536f3b182a017bf94882caa6a11",
+      "answer": "23.55",
+      "reward": 1.0,
+      "finish_reason": "stop",
+      "text_tail": "\n\nTimes 100%: 23.56%. Round? The question: \"Give the answer as a percentage number (for 12.5% write 12.5).\" So maybe to one decimal place? Not specified. We can give 23.56 or 23.6. Which is appropriate? Usually you give at least one decimal. Let's compute precisely: 14,479,244 / 61,485,423 =.\n\nUsing quick: 61,485,423 * 0.2356 =? 61.485*0.2356=14.482 approx. Good. So 23.56%.\n\nWe can state 23.56.\n\nBut maybe we want single decimal: 23.6. The instruction says for 12.5% write 12.5 (i.e., probably keep decimal places as needed). So 23.56 is fine.\n\nThus final answer: 23.56.assistantfinal\\boxed{23.56}"
+    }
+  ]
+}

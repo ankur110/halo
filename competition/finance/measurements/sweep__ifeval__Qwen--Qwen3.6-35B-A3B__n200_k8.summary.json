@@ -1,0 +1,45 @@
+{
+  "model": "Qwen/Qwen3.6-35B-A3B",
+  "task": "ifeval",
+  "n_items": 200,
+  "k": 8,
+  "max_tokens": 4096,
+  "seed": 0,
+  "gpu": "NVIDIA H200, 143771 MiB",
+  "pass@1": 0.7894,
+  "pass@8": 0.935,
+  "signal_rate": 0.355,
+  "all_wrong": 0.065,
+  "all_right": 0.58,
+  "truncated": 0.2131,
+  "boxed_rate": null,
+  "instruction_acc": 0.8505,
+  "avg_completion_tokens": 2692.6,
+  "total_completion_tokens": 4308133,
+  "seconds_startup": 451.5,
+  "seconds_generation": 452.5,
+  "gen_tokens_per_second": 9521.7,
+  "examples": [
+    {
+      "id": "ifeval-3445",
+      "answer": "keywords:forbidden_words",
+      "reward": 0.0,
+      "finish_reason": "length",
+      "text_tail": "ital systems - OK\n   - programming, algorithmic problem-solving - OK\n   - logic, data structures, machine instruction design - OK\n   - teach machines - OK\n   - software engineering, digital architecture - OK\n   - code, applications - OK\n   - computational thinking - OK (computational is fine, but I'll avoid it just to be safe)\n   - digital workflows, automated systems - OK\n   - programming paradigms, system architecture, data manipulation - OK\n   - machine-readable instructions - OK\n\n   I should also provide categories/framing:\n   1. Activity-based: \"I write code to build software and automate"
+    },
+    {
+      "id": "ifeval-1508",
+      "answer": "keywords:existence + punctuation:no_comma",
+      "reward": 1.0,
+      "finish_reason": "stop",
+      "text_tail": "ull Haiku:\n        *   Lion walks forests\n        *   Silent riddle he poses\n        *   Sunlight catches mane\n        *   Syllables:\n        *   Li-on walks for-ests (5).\n        *   Si-lent ril-dle he po-ses (7).\n        *   Sun-light catch-es mane (5).\n        *   Result: Perfect.\n        *   Commas: None.\n        *   Keywords: forests, riddle.\n        *   Topic: Lion.\n        *   Output matches constraints.\n\n6.  **Final Output Construction:**\n    Lion walks forests\n    Silent riddle he poses\n    Sunlight catches mane\n</think>\n\nLion walks forests\nSilent riddle he poses\nSunlight catches mane"
+    },
+    {
+      "id": "ifeval-163",
+      "answer": "startend:quotation + keywords:letter_frequency",
+      "reward": 0.0,
+      "finish_reason": "length",
+      "text_tail": "ount = 36.\n        *   \"...Mesa...\" -> No.\n        *   \"...cafe.\" -> No.\n        *   \"Visit...\" -> No.\n        *   \"...the...\" -> No.\n        *   \"...Mesa...\" -> No.\n        *   \"...Arts...\" -> No.\n        *   \"...Center...\" -> No.\n        *   \"...to...\" -> No.\n        *   \"...see...\" -> No.\n        *   \"...any...\" -> No.\n        *   \"...upcoming...\" -> No.\n        *   \"...exhibitions...\" -> No.\n        *   \"...or...\" -> No.\n        *   \"...do...\" -> No.\n        *   \"...some...\" -> No.\n        *   \"...last-minute...\" -> 'l's in \"**l**ast-minute\". Count = 38.\n        *   \"...souvenir...\" -> No."
+    }
+  ]
+}

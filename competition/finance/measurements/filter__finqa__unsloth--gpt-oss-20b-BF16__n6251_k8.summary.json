@@ -1,0 +1,45 @@
+{
+  "model": "unsloth/gpt-oss-20b-BF16",
+  "task": "finqa",
+  "n_items": 6251,
+  "k": 8,
+  "max_tokens": 4096,
+  "seed": 0,
+  "gpu": "NVIDIA H200, 143771 MiB",
+  "pass@1": 0.7201,
+  "pass@8": 0.8106,
+  "signal_rate": 0.2436,
+  "all_wrong": 0.1894,
+  "all_right": 0.5669,
+  "truncated": 0.0004,
+  "boxed_rate": 0.9973,
+  "halo_strict_accuracy": 0.0838,
+  "avg_completion_tokens": 398.0,
+  "total_completion_tokens": 19901161,
+  "seconds_startup": 292.3,
+  "seconds_generation": 1348.9,
+  "gen_tokens_per_second": 14753.4,
+  "examples": [
+    {
+      "id": "finqa1181",
+      "answer": "-25584.0",
+      "reward": 0.0,
+      "finish_reason": "stop",
+      "text_tail": "hree year change in the aoci balance for all derivatives and marketable securities?\" Could ask for number only maybe 27353. The units thousands? They might want numeric answer: 27353.\n\nBut maybe they consider three-year change meaning change over each year: 2015 to 2016 change = 22137 - (-8749)=30886; 2016 to 2017 change = 18604-22137 = -3533. Net over 3 years maybe sum of year-over-year changes: 30886 + (-3533) = 27353. Equivalent.\n\nThus answer 27353.\n\nDouble-check: The values are in thousands; they might want value in thousands. Provide integer: 27353.\n\nThus final.assistantfinal\\boxed{27353}"
+    },
+    {
+      "id": "finqa4754",
+      "answer": "190.0",
+      "reward": 1.0,
+      "finish_reason": "stop",
+      "text_tail": "analysisWe need difference in international subscribers between Discovery Channel (global networks) and Discovery Science (global networks). Table lists data: \"global networks discovery channel\" international subscribers (millions) 271. \"global networks discovery science\" international subscribers 81. Difference: 271 - 81 = 190 million. Output must be number only boxed: \\boxed{190}assistantfinal\\boxed{190}"
+    },
+    {
+      "id": "finqa5150",
+      "answer": "-117.0",
+      "reward": 0.0,
+      "finish_reason": "stop",
+      "text_tail": "m: -93 -32 = -125. So answer: -125 millions. However the phrase \"without the adjustment for the change in fair value\" might mean we don't include the change in fair value which was +4. So subtract it? Actually without that adjustment, the aoci balance would have been -125 (since we don't add +4). So answer: -125.\n\nThus final answer: $\\boxed{-125}$.\n\nCheck units: It's in millions. They want a number (no units). We provide -125. But the direction: \"without the adjustment for the change in fair value,\" giving a higher negative? Yes we remove the +4. So -125.\n\nThus final.assistantfinal\\boxed{-125}"
+    }
+  ]
+}

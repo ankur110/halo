@@ -1,0 +1,5 @@
+extend = "../../pyproject.toml"
+extend-exclude = ["instruction_following_eval"]  # Google's code, unchanged
+
+[lint]
+extend-ignore = ["T20", "PLC0415", "E402"]  # command-line scripts that load heavy libraries only when needed

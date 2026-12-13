@@ -1,0 +1,45 @@
+{
+  "model": "unsloth/gpt-oss-20b-BF16",
+  "task": "convfinqa",
+  "n_items": 8891,
+  "k": 8,
+  "max_tokens": 4096,
+  "seed": 0,
+  "gpu": "NVIDIA H200, 143771 MiB",
+  "pass@1": 0.8506,
+  "pass@8": 0.9204,
+  "signal_rate": 0.2095,
+  "all_wrong": 0.0796,
+  "all_right": 0.7108,
+  "truncated": 0.0013,
+  "boxed_rate": 0.9958,
+  "halo_strict_accuracy": 0.2831,
+  "avg_completion_tokens": 390.6,
+  "total_completion_tokens": 27780929,
+  "seconds_startup": 257.6,
+  "seconds_generation": 1943.8,
+  "gen_tokens_per_second": 14292.0,
+  "examples": [
+    {
+      "id": "convfinqa415",
+      "answer": "93.38",
+      "reward": 1.0,
+      "finish_reason": "stop",
+      "text_tail": "analysisWe have preceding question: q0 asked number of shares repurchased in October: 842445. The \"average price per share\" for that period from table: it's 93.38.\n\nThe question: \"Question: what was the average price per share?\" So answer: 93.38? The context table shows each period row: october 1 2012 to october 28 2012 had 842445 shares purchased, average price per share $93.38. So answer: 93.38.\n\nBut format: output should be a number (no units) inside \\boxed{}. So \\boxed{93.38}.assistantfinal\\boxed{93.38}"
+    },
+    {
+      "id": "convfinqa5676",
+      "answer": "2008.0",
+      "reward": 1.0,
+      "finish_reason": "stop",
+      "text_tail": "8. The pretext: \"the graph assumes $ 100 originally invested on december 31 , 2008 in each of our series a common stock , series b common stock and series c common stock , the s&p 500 index , and the stock of our peer group companies\" So the first year is 2008. The answer: 2008. The previous that earlier question: \"what was the last year for which there was still information about the performance of the s&p 500?\" The answer was 2013. So now: \"and what was the first year?\" So 2008. So final answer: put only the final answer in \\boxed{}: number no units. So \\boxed{2008}assistantfinal\\boxed{2008}"
+    },
+    {
+      "id": "convfinqa7915",
+      "answer": "-214.0",
+      "reward": 0.0,
+      "finish_reason": "stop",
+      "text_tail": "analysisWe need difference between two years: 2012 vs 2011 average total short-duration advances. Values: 2012: $3,365 million. 2011: $3,579 million. Difference = 3365 - 3579 = -214 million. Usually difference magnitude positive: 2012 less than 2011 by 214. The question: \"so what was the difference between the two years?\" Likely absolute difference: 214. Should we output 214? The result should be a number (no units). Provide in boxed format: \\boxed{214}.assistantfinal\\boxed{214}"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "model": "Qwen/Qwen3.6-35B-A3B",
+  "task": "finqa",
+  "n_items": 200,
+  "k": 8,
+  "max_tokens": 4096,
+  "seed": 0,
+  "gpu": "NVIDIA H200, 143771 MiB",
+  "pass@1": 0.7175,
+  "pass@8": 0.78,
+  "signal_rate": 0.145,
+  "all_wrong": 0.22,
+  "all_right": 0.635,
+  "truncated": 0.0387,
+  "boxed_rate": 0.9931,
+  "halo_strict_accuracy": 0.0906,
+  "avg_completion_tokens": 2313.2,
+  "total_completion_tokens": 3701130,
+  "seconds_startup": 451.5,
+  "seconds_generation": 443.1,
+  "gen_tokens_per_second": 8352.2,
+  "examples": [
+    {
+      "id": "finqa1181",
+      "answer": "-25584.0",
+      "reward": 0.0,
+      "finish_reason": "stop",
+      "text_tail": " balance for all derivatives and marketable securities. In the provided table, these components are aggregated in the \"total\" column.\n2. Extract the beginning and ending balances (in thousands): \n   - Balance at December 31, 2014: $-6,980\n   - Balance at December 31, 2017: $18,604\n3. Calculate the net three-year change: Ending balance - Beginning balance = 18,604 - (-6,980) = 18,604 + 6,980 = 25,584.\n4. The table values are in thousands, so the calculated change is 25,584. Following standard numerical answer formats for this dataset type, we output the direct calculation result.\n\n\\boxed{25584}"
+    },
+    {
+      "id": "finqa555",
+      "answer": "0.72953",
+      "reward": 0.0,
+      "finish_reason": "stop",
+      "text_tail": " good. \nOutput: \\boxed{12} \nDone. \nSelf-Correction/Verification during thought: \nCould it be 12%? The prompt says \"a number (no units)\". So 12 is correct.\nSometimes financial questions like this expect the difference in percentage points, so 12.\nI'll output 12. \nFinal Answer: \\boxed{12}\nProceeds. \n[Done] \nOutput Generation. \n\\boxed{12}\n</think>\n\nThe context states that in 2008, the segment's net sales represented 33% of the company's consolidated net sales, compared to 21% in 2006. \n\nTo find the change in percentage from 2006 to 2008:\n33% (2008) - 21% (2006) = 12 percentage points.\n\n\\boxed{12}"
+    },
+    {
+      "id": "finqa3208",
+      "answer": "0.65829",
+      "reward": 1.0,
+      "finish_reason": "stop",
+      "text_tail": "liabilities\". The math is the same. 122963/186792 = 0.6583. I will box 65.83. \n   - Ready. \n   - Output matches response. \n   - [Proceeds]\n</think>\n\nTo determine the portion of total liabilities due in less than 1 year, we use the totals provided in the table:\n1. Identify the total contractual payment obligations: `$186,792` (in thousands).\n2. Identify the portion of these obligations due in less than 1 year: `$122,963` (in thousands).\n3. Calculate the ratio/portion: `$122,963 / $186,792 \u2248 0.65829`.\n4. Convert to a percentage: `0.65829 \u00d7 100 = 65.829%`, which rounds to `65.83%`.\n\n\\boxed{65.83}"
+    }
+  ]
+}

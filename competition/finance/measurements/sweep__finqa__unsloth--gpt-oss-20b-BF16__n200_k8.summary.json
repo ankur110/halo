@@ -1,0 +1,45 @@
+{
+  "model": "unsloth/gpt-oss-20b-BF16",
+  "task": "finqa",
+  "n_items": 200,
+  "k": 8,
+  "max_tokens": 4096,
+  "seed": 0,
+  "gpu": "NVIDIA H200, 143771 MiB",
+  "pass@1": 0.7025,
+  "pass@8": 0.79,
+  "signal_rate": 0.25,
+  "all_wrong": 0.21,
+  "all_right": 0.54,
+  "truncated": 0.0006,
+  "boxed_rate": 0.9975,
+  "halo_strict_accuracy": 0.07,
+  "avg_completion_tokens": 403.9,
+  "total_completion_tokens": 646244,
+  "seconds_startup": 384.2,
+  "seconds_generation": 56.5,
+  "gen_tokens_per_second": 11445.8,
+  "examples": [
+    {
+      "id": "finqa1181",
+      "answer": "-25584.0",
+      "reward": 0.0,
+      "finish_reason": "stop",
+      "text_tail": "27353.\n\nWait if they expect a number maybe \"27353\". Let's double-check any adjustments: There is 'net unrealized gain on derivative instruments (1)' and 'net unrealized gain on joint venture (2)'. The AOCI balance for derivatives might exclude joint venture? But likely included. Because AOCI includes these. They ask for \"all derivatives and marketable securities.\" That includes both derivative components. So sum those two plus marketable securities.\n\nAlternatively maybe they want net change per component? But they specify \"net three year change\".\n\nThus answer: 27353.assistantfinal\\boxed{27353}"
+    },
+    {
+      "id": "finqa555",
+      "answer": "0.72953",
+      "reward": 0.0,
+      "finish_reason": "stop",
+      "text_tail": "ange percentage from 2006 to 2008. Use 2008 vs 2006: ($10,086 million - $9,164 million) / $9,164 million = 922 / 9164 = 0.1006 => 10.06% \u2248 10% increase. Alternatively look at percentage change in table: it says \"segment net sales 2008: $10,086, 2007: $10,014, 2006: $9,164, percent change 1% (1%) 9% (9%)\". Wait percent change likely from 2007, but 2006 to 2008 maybe 9%? Actually 2008 over 2006: difference 922/9164=10.06. But percent change from 2007 to 2008 is 1%. So maybe the change from 2006 to 2008 is 10%. I'd answer 10. Let's provide final answer in boxed number: 10.assistantfinal\\boxed{10}"
+    },
+    {
+      "id": "finqa3208",
+      "answer": "0.65829",
+      "reward": 1.0,
+      "finish_reason": "stop",
+      "text_tail": "swer as decimal? They want a number.\n\nWhat is \"portion\"? Might want to express as percent. Provide 0.659 maybe.\n\nAlternatively fraction = 122963/186792 = simplified? Dividing both by maybe 23? Not necessary.\n\nSo final answer: 0.659 (approx 65.9%). Provide as a number.\n\nBut guidelines: respond with number (no units). The question: \"what portion of total liabilities is due in less than 1 year?\" So answer: 0.659 (we can give 0.659). They may expect decimal less than 1. Should we give 0.6589? Usually they'd give 0.659. Use three decimal places.\n\nWe'll output boxed 0.659.assistantfinal\\boxed{0.659}"
+    }
+  ]
+}

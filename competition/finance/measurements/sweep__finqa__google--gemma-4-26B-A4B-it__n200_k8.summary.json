@@ -1,0 +1,45 @@
+{
+  "model": "google/gemma-4-26B-A4B-it",
+  "task": "finqa",
+  "n_items": 200,
+  "k": 8,
+  "max_tokens": 4096,
+  "seed": 0,
+  "gpu": "NVIDIA H200, 143771 MiB",
+  "pass@1": 0.6825,
+  "pass@8": 0.72,
+  "signal_rate": 0.1,
+  "all_wrong": 0.28,
+  "all_right": 0.62,
+  "truncated": 0.0088,
+  "boxed_rate": 0.9875,
+  "halo_strict_accuracy": 0.0994,
+  "avg_completion_tokens": 448.1,
+  "total_completion_tokens": 716904,
+  "seconds_startup": 524.6,
+  "seconds_generation": 142.6,
+  "gen_tokens_per_second": 5026.4,
+  "examples": [
+    {
+      "id": "finqa1181",
+      "answer": "-25584.0",
+      "reward": 0.0,
+      "finish_reason": "stop",
+      "text_tail": "9498) is a breakdown/repetition or the JV part.\nLet's use the provided Totals:\nTotal Dec 31, 2017 = 18604\nTotal Dec 31, 2014 = -6980\nNet change = 18604 - (-6980) = 25584.\n\nChecking the math for 2017 total: 12542 + 5020 + 1042 = 18604. Correct.\nChecking the math for 2014 total: -9498 + (-95) + 2613 = -6980. Correct.\nNet Change = 18604 - (-6980) = 25584.\n\nThe question asks for the net three year change in the AOCI balance (for the components mentioned).\n25584\n\nWait, is it 25584 or 25584? Let's re-read. 2017 - 2014.\n18604 - (-6980) = 25584.\n\nFinal calculation: 18604 + 6980 = 25584.\n\n\\boxed{25584}"
+    },
+    {
+      "id": "finqa555",
+      "answer": "0.72953",
+      "reward": 0.0,
+      "finish_reason": "stop",
+      "text_tail": "dated ratios provided in the text:\n    *   Value in 2008 = 33%\n    *   Value in 2006 = 21%\n    *   The change in percentage points is $33\\% - 21\\% = 12\\%$.\n\nHowever, looking at the specific segment data provided in the table and text, the question asks for the change in the *percentage of consolidated net sales* (which is the metric describing the segment's contribution). \n\nCalculation:\n$33 - 21 = 12$\n\nThe text provides the specific progression of these percentages: 21% (2006) $\\rightarrow$ 27% (2007) $\\rightarrow$ 33% (2008). The increase from 2006 to 2008 is 12 percentage points.\n\n\\boxed{12}"
+    },
+    {
+      "id": "finqa3208",
+      "answer": "0.65829",
+      "reward": 0.0,
+      "finish_reason": "stop",
+      "text_tail": "tions (Total):** $186,792 (in thousands).\n2.  **Payments due by period less than 1 year (Total):** $122,963 (in thousands).\n\nThe question asks for the portion of total liabilities (referring to the total obligations listed in the summary table) due in less than 1 year. In financial context, \"portion\" can be expressed as the specific amount or as a ratio/percentage. Given the format requested, we look for the value corresponding to \"payments due by period less than 1 year\" from the total row.\n\nThe value for total payments due in less than 1 year is 122,963.\n\nFinal Answer: 122963\n\n\\boxed{122963}"
+    }
+  ]
+}

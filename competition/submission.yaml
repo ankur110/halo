@@ -23,18 +23,24 @@ schema: 1
 #   optimization    opt-<model>   make Halo train that model faster or with less memory
 #   post-training   ft-<model>    post-train that model with Halo so it gets better at something useful
 # The models: gpt-oss, gemma, mistral, inkling, nemotron, hf, meta.
-track: ""
+track: "ft-gpt-oss"
 
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
 # They aren't separate projects. Each is judged on its own.
-partner_tracks: []
+partner_tracks: [modal]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "gpt-oss-20b for financial numeric QA: online GRPO with a reward that compares numbers, not text"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: >-
+  gpt-oss-20b is fine-tuned with Halo's online GRPO (LoRA) to answer numeric questions about financial reports. Halo's online
+  `accuracy` reward compares the boxed answer with the gold answer as text, so it rejects "39.33" for a gold of 0.39339 and "92" for
+  92.0. I added `match: numeric` to it (halo/rewards/graders/verifiable.py): values within 1 %, with an option to accept a percent
+  written either way. The default is unchanged. The training set keeps only questions the base model answers right 1 to 7 times out of 8,
+  because the others give GRPO no signal. On the FinQA test split accuracy rises from 71.2 % to 76.3 %. In a comparison over the first 40
+  steps, the original reward reaches about the same accuracy, but its answers are twice as long.
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -54,11 +60,11 @@ base_commit: "d18283633f241412d888c2d9a3c3858698be38bd"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
+  command: "python3 competition/finance/eval_finance.py --model Ankur110/gpt-oss-20b-finance-grpo-run2 --out-dir /tmp/halo-eval"
+  config: ""        # none: the evaluation has no config file. The training config is finetune.recipe
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  hardware: "H200"
+  minutes: 15       # per model, with the 42 GB download
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -68,18 +74,30 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  metric: "accuracy on the FinQA test split (1,147 questions), mean of 3 seeds"
+  unit: "% of answers within 1 % of the gold number"
+  baseline: 71.2    # headline number WITHOUT your change (base commit, or the base model)
+  value: 76.3       # the same WITH it
+  repeats: 3        # how many times you measured each side. At least 3.
+  seed: 42          # training seed; the evaluation uses seeds 0, 1 and 2
+  conditions: >-
+    Base model unsloth/gpt-oss-20b-BF16. One answer per question and seed, seeds 0, 1, 2, temperature 1.0, top_p 1.0, at most 4,096 new
+    tokens, Halo's vLLM image vllm-0.32.0-1.3.0, 1x H200. 95 % paired bootstrap interval of the headline gain over questions:
+    +4.0 to +6.2 points.
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points:
+    - {label: "finqa_test, 1147 questions (headline)", baseline: 71.2, value: 76.3}
+    - {label: "tatqa_validation, 706 arithmetic questions", baseline: 84.5, value: 89.5}
+    - {label: "finqa_confirm, 652 questions first scored after the model was final", baseline: 71.8, value: 75.4}
+    - {label: "finqa_test without the 123 questions that share text with the training set", baseline: 70.8, value: 75.9}
+    - {label: "tatqa_validation without the 6 questions that share text with the training set", baseline: 84.5, value: 89.4}
+    - {label: "ifeval, 541 prompts, regression check (--benchmarks ifeval)", baseline: 78.7, value: 80.6}
+    - {label: "finqa_test, earlier run", baseline: 71.5, value: 76.2}
+    - {label: "tatqa_validation, earlier run", baseline: 83.8, value: 89.3}
+    - {label: "finqa_confirm, earlier run: its first scoring", baseline: 71.4, value: 75.7}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -102,15 +120,16 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "Ankur110/gpt-oss-20b-finance-grpo-run2"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  recipe: "competition/finance/configs/gptoss-20b-finance-grpo.yaml"            # path of the Halo config you trained with
+  command: "bash competition/finance/hf_jobs/hf_jobs.sh server && bash competition/finance/hf_jobs/hf_jobs.sh train"           # the training command you ran. Its seed goes in result.seed.
+  dataset: "https://huggingface.co/datasets/Ankur110/halo-finance-grpo-train"           # where your FULL training dataset is, on HuggingFace
+  dataset_code: "competition/finance/build_dataset.py"      # path of the code that generated it
+  generated_with: []    # none: every question and answer comes from the public datasets in builds_on.
+                        # models that generated the data, each as "<service>: <model>"
+  eval_command: "python3 competition/finance/eval_finance.py --model Ankur110/gpt-oss-20b-finance-grpo-run2 --out-dir /tmp/halo-eval"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_data: "https://huggingface.co/datasets/Ankur110/halo-finance-eval"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
@@ -120,8 +139,10 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: ""          # which partner platforms you used, and for what
-  url: ""           # where to look at what you built, for example a demo
+  used: >-
+    Modal, for all work except training: comparing 4 models on 2 tasks, answering 20,695 questions 8 times each to find the ones worth
+    training on, building the datasets, and every evaluation. About 5 H200 hours.
+  url: "https://huggingface.co/spaces/Ankur110/gpt-oss-finance-grpo"
   video: ""
 
 # ------------------------------------------------------------------------------------------------------------
@@ -149,17 +170,35 @@ final_review: false
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
 trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+builds_on:
+  - "openai/gpt-oss-20b, as unsloth/gpt-oss-20b-BF16 (5a6fe4c): the base model, Apache-2.0"
+  - "FinQA (Chen et al., 2021), as ChanceFocus/flare-finqa (4343aee): training and evaluation questions"
+  - "ConvFinQA (Chen et al., 2022), as ChanceFocus/flare-convfinqa (ad7aa0c): training questions"
+  - "TAT-QA (Zhu et al., 2021), next-tat/TAT-QA (c96247f), CC BY 4.0: training and evaluation questions"
+  - "IFEval (Zhou et al., 2023), google/IFEval (966cd89) and Google's checker (google-research, e6890f8), Apache-2.0"
+  - "DAPO (Yu et al., 2025): the loss settings and the idea of dropping questions without signal"
+                    # anyone else's published work you reused. You only get credit for what you add on top.
+writeup: "https://huggingface.co/spaces/Ankur110/gpt-oss-finance-grpo"         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+artifacts: ["competition/finance/measurements"]       # paths with logs, traces or profiles
+agents: [{name: "Claude Code", model: "Claude Opus 5.5"}]          # coding agents used: - {name: "Claude Code", model: "..."}
+notes: >-
+  Run the evaluation in public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0, which holds all it needs. For the base model, pass --model
+  unsloth/gpt-oss-20b-BF16; then --compare with the two .jsonl files prints the gains and intervals. I saw test scores between the first
+  and second training runs, so I added finqa_confirm, which I had not looked at before the model was final. Training ran on Hugging Face
+  Jobs (1x H200 for vLLM, 2x H200 for the trainer), about 3 hours for the submitted model.
+  Reward comparison: 40 steps with the original text reward and everything else the same give finqa_test 73.4, tatqa_validation 88.4 and
+  finqa_confirm 73.7. The submitted run at step 40 gave 74.1 and 88.1 on the first two. Both differences are within noise, but an average
+  FinQA answer has 2,914 characters with the original reward and 1,472 with the new one.
+limitations: >-
+  Part of the gain is cleaner answers, not better reasoning: on TAT-QA most of it is answers that now hold one plain number. Wrong signs
+  and wrong units did not improve much. TAT-QA training questions were in the training set, so TAT-QA is not a test on an unseen kind of
+  question. The IFEval difference is within noise: it shows no loss, not a gain. One training seed only. The reward
+  comparison stops at step 40 and uses questions selected with the new reward.
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
-extra: {}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+extra: {model: "openai/gpt-oss-20b"}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}

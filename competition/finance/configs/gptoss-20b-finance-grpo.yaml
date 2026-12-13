@@ -1,0 +1,77 @@
+# Online GRPO with LoRA: gpt-oss-20b on financial numeric questions. Started by ../hf_jobs/hf_jobs.sh on 3 H200s:
+# one for the vLLM server and two for this trainer.
+
+model_name_or_path: unsloth/gpt-oss-20b-BF16
+attn_implementation: eager  # Halo's gpt-oss LoRA recipe uses eager on Hopper GPUs
+reset_sinks: false  # the trainer must match what vLLM serves
+moe_balancing: none
+
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.0
+lora_target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+  - gate_up_proj
+  - down_proj
+
+dataset: Ankur110/halo-finance-grpo-train
+prompt_field: prompt
+answer_field: answer
+system_prompt: "Answer the financial question using the given context. Reason step by step, then put only the final answer in \\boxed{}: a number (no units), or yes/no for a yes/no question."
+
+rewards:
+  - source: accuracy
+    match: numeric
+    percent_forms: true
+
+loss_type: dapo
+beta: 0.0
+num_iterations: 1
+epsilon: 0.2
+epsilon_high: 0.28
+scale_rewards: group
+multi_objective_aggregation: sum_then_normalize
+drop_degenerate_groups: true
+mask_truncated_completions: false  # true leaves cut-off answers out of the loss, and answers then grow without limit
+num_generations: 8
+temperature: 1.0
+vllm_importance_sampling_mode: token_truncate  # the default uses one ratio per answer; on ~600 tokens its mean fell to 0.49
+loss_forward_importance_weights: true
+
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 256  # 256 answers = 32 questions per step
+use_chunked_grpo_logprobs: true  # required for gpt-oss
+fsdp_reshard_after_forward: false
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+bf16: true
+
+max_steps: 100
+learning_rate: 1.0e-05
+lr_scheduler_type: constant_with_warmup
+warmup_steps: 8
+seed: 42
+
+max_prompt_length: 3072  # build_dataset.py removed longer prompts
+max_completion_length: 2048
+
+use_vllm: true
+vllm_mode: server
+vllm_server_host: 127.0.0.1
+
+output_dir: checkpoints/finance-lora
+save_strategy: steps
+save_steps: 20
+save_total_limit: 3
+save_only_model: true
+eval_strategy: "no"  # evaluated afterwards with eval_finance.py
+
+logging_steps: 1
+logging_first_step: true
+log_phase_times: true
+report_to: none
